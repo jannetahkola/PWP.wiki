@@ -60,7 +60,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The game server management API offers functionalities for managing a Minecraft game server (Java Edition). The game server is distributed as a JAR executable by Mojang, the source of which is private. When you run the executable, it starts outputting server logs and listening for input on the parent terminal. The input may include in-game or lifecycle commands. You can for example kick players out, configure a game setting such as time of day, or stop the server completely. Most of these commands are also executable by the players in-game if they have been configured as an admin.
+
+The goal of this API is to open these management functionalities for multiple players without having to either make them a full-fledged admin or worse - give them access to the web host itself. This is achieved by wrapping the game server executable with our own code and exposing its I/O streams via APIs that are secured with both authentication and authorization. These I/O streams will be accessible through a separate WebSocket API.
 
 ---
 
@@ -89,7 +91,9 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+The API allows for CRUD operations on users and user permissions. Users can have 0..n permissions, that may grant access to the various user and permission APIs, as well as game server commands through WebSocket. Users also have some basic information such as last logged in time. A game server command history is kept as well to provide suggested commands based on how often they've been used.
+
+* TODO add game server commands
 
 ---
 
