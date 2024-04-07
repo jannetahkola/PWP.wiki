@@ -77,16 +77,44 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+palikka_user
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
+| id | integer ||| auto incremented, unique, not null | primary key | 
+| username | varchar ||| unique, not null || 
+| password | varchar || Hashed value of the original password | not null | unique key | 
+| salt | varchar || Salt used in hashing the password | not null ||  
+| created_at | timestamp ||| not null, default current_timestamp ||
+| last_updated_at | timestamp ||| nullable, default null ||
+| root | boolean | true/false | Whether this user is root, i.e. unmodifiable, has access to everything | not null, default false ||
+| active | boolean | true/false | Whether this user is active, i.e. can login | not null, default true ||
 ||||||| 
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+palikka_role
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+| id | integer ||| auto incremented, unique, not null | primary key |
+| name | varchar ||| unique, not null | unique key |
+| description | varchar |||||
+|||||||
+
+palikka_privilege
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+| id | integer ||| auto incremented, unique, not null | primary key |
+| domain | varchar ||| not null | composite unique key with "name" |
+| name | varchar ||| not null | composite unique key with "domain" |
+| domain_description | varchar || Description of the privilege in its domain |||
+||||||| 
+
+![palikka_users_db](https://github.com/jannetahkola/PWP/assets/19854947/29082610-229c-4d08-b2b0-4bdc65d645bc)
+
 
 ---
 
