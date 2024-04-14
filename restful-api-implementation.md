@@ -193,7 +193,88 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+Spring provides converters for Java base types such as Integer, and [URI to entity conversion](https://docs.spring.io/spring-data/rest/docs/current/api/org/springframework/data/rest/core/UriToEntityConverter.html) is not used for simplicity's sake, so nothing extra is implemented on that front.
+
+All responses however are converted into HATEOAS based resource representations that may contain links. Support for HAL+JSON and HAL-FORMS media types are enabled via the Spring HATEOAS library, which configures Spring to produce responses that adhere to these specifications, depending on the requested media type.
+
+In practice, the method definitions for each endpoint declare some Java class as their return type. These classes extend the RepresentationModel class which comes with a `links` field and methods for managing them. Most of the time, each class representing a database entity has a corresponding representation model. This separation is done so that the differences between database and REST operations are easier to manage. 
+
+Entity models are converted into representation models using "assemblers" that map the fields and augment the created response models with relevant links. Links are created by either 
+
+- Using reflection-based utilities from Spring HATEOAS which produce links from given REST resource classes and their methods (i.e. the request handlers)
+- Using the methods provided by RepresentationModel to create IANA-based self links, e.g. when adding a Location header after a POST request
+
+### Problems
+
+Both HAL and HAL-FORMS are quite restrictive in their spec and by extension so is Spring's support for them. HAL does not allow controls but instead requires using e.g. HAL-FORMS on top of it if you want to expose modifying operations and their templates via the response.
+
+For example, the HAL-FORMS templates that Spring produces do not allow the target URLs to be templated URLs, meaning that it forces the API design to be pretty "granular". You can't have a template with a link targeting a singular resource, unless the template comes as part of that singular resource, where you know and are able to provide it the exact resource IDs. Things like `{id}` are removed from template target URLs.
+
+I caved in to the spec and now return these DELETE links when the full URL is known. Due to this, the link list returned by `GET /user/{user_id}/roles` will include two links for each role:
+- a link with the rel `self` that refers to the role as a user-role association (`users/{user_id}/roles/{role_id}`)
+- a link with the rel `role` that refers to it as its own resource (`/roles/{role_id}`).
+
+That's okay. Now take a look at the resulting response for a single user role:
+
+```json
+{
+    "id": 3,
+    "name": "ROLE_VIEWER",
+    "description": "Access to view limited data",
+    "privileges": [
+        
+    ],
+    "_links": {
+        "self": {
+            "href": "http://localhost:52504/users-api/users/3/roles/3"
+        },
+        "role": {
+            "href": "http://localhost:52504/users-api/roles/3"
+        }
+    },
+    "_templates": {
+        "default": {
+            "method": "DELETE",
+            "properties": [
+                
+            ]
+        }
+    }
+}
+```
+
+Consider the `self` link representing the user-role association. The whole purpose of it was to be a link to DELETE the association. However, most of the time the `self` link is there for fetching that resource, but it may additionally accept other methods indicated by the templates section. In my opinion the API does not feel right unless there's also a corresponding GET endpoint.
+
+We could also do it by making the `self` link point to the role as its own resource:
+
+```json
+{
+    "id": 3,
+    "name": "ROLE_VIEWER",
+    "description": "Access to view limited data",
+    "privileges": [
+        
+    ],
+    "_links": {
+        "self": {
+            "href": "http://localhost:52567/users-api/roles/3"
+        }
+    },
+    "_templates": {
+        "default": {
+            "method": "DELETE",
+            "properties": [
+                
+            ],
+            "target": "http://localhost:52567/users-api/users/3/roles/3"
+        }
+    }
+}
+```
+
+But since we are now treating the resource as an association, it also does not feel right if the `self` link refers to the role as its own resource.
+
+In the end I also implemented an additional `GET /user/{user_id}/roles/{role_id}` to represent the association separately. This GET is not really needed or used. From practicality point of view this is just unnecessary bloat on the API, but it did force it to become more semantically correct.
 
 ---
 
@@ -210,7 +291,19 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+All schemas are declared as Java classes using [Jackson](https://www.baeldung.com/jackson-annotations) and [Java Bean API](https://www.baeldung.com/java-validation) annotations in conjunction with the [Hibernate Validator](https://www.baeldung.com/spring-boot-bean-validation). Jackson is used to define processing rules such as letter case or read-only fields, or whether to fail when encountering unknown fields. Java Bean API annotations tell the Hibernate validator how to validate objects and fields for e.g. missing or incorrect values.
+
+Both are integrated into Spring Boot so that we can mostly survive by simply adding the desired annotations to the Java classes that represent a request or response schema. We can, for example, declare that an API should consume JSON only, and Spring will use a Jackson mapper that's preconfigured for JSON to deserialise the request body, and then validate the resulting Java object further with Hibernate Validator. Same goes for response serialisation, meaning the resulting JSON must be valid.
+
+The schemas are fairly simple, consisting of mainly required, non-null or non-blank validations for string fields. The User schema contains a couple fields with more complex validations:
+
+- `username`: required, not blank, must match a regex pattern and size constraints
+  - Each user must be identifiable by a username that does not cause e.g. SQL injection risks
+- `password`: required, not blank, must match size constraints
+  - Each user must have a password that is not too short for security reasons. The only character restriction is that whitespaces are not allowed. SQL injection is not a concern because it's stored as a base 64 encoded hash
+- `created_at`: not null, read only
+
+The same schema is used for GET, POST and PUT methods, thus `password` is required only with POST requests and `created_at` is managed by the database.
 
 ---
 
@@ -228,6 +321,8 @@ Explain your caching decisions here. Include an explanation for every GET method
 ---
 
 Hibernate provides a L1 cache out of the box, which is enabled by default via [Spring's OSIV pattern](https://www.baeldung.com/spring-open-session-in-view). In practice this means that each queried entity within the same request is cached and reused. This applies to the Users API as a whole, and while this isn't a common use case, it's there nonetheless.
+
+Because the Users API is called quite a lot by the auxiliary service, a more comprehensive cache such as Hibernate's L2 cache would be ideal. This has not been implemented yet.
 
 ---
 
