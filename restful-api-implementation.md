@@ -58,12 +58,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
 | Users       | /users | Read or create users | GET, POST | x |
 | User      | /users/{id} | Read or modify a user | GET, PUT | x |
-| User roles      | /users/{id}/roles | Read or modify a user's role associations | GET, PATCH | x |
+| User roles      | /users/{id}/roles | Read or create user role associations | GET, POST | x |
+| User role      | /users/{user_id}/roles/{role_id} | Read or delete a singular user role association | GET, DELETE | x |
 | Current user      | /current-user | Same as GET /users/{id} but takes the user id from the bearer token | GET | x |
 | Roles     | /roles || GET | x |
 | Role     | /roles/{id} || GET | x |
-| Role privileges     | /roles/{id}/privileges | Read or modify a role's privilege associations | GET, PATCH | x |
+| Role privileges     | /roles/{id}/privileges | Read or create role privilege associations | GET, POST | x |
+| Role privilege     | /roles/{role_id}/privileges/{privilege_id} | Read or delete a singular role privilege association | GET, DELETE | x |
 | Privileges     | /privileges || GET | x |
+| Login       | /auth/login | | POST | x |
+| Logout       | /auth/logout | | POST | x |
 ---
 
 ## Basic implementation
@@ -238,7 +242,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-A successful username/password authentication generates a JWT that should be included as a bearer token in all calls to restricted resources.
+A successful username/password authentication generates a JWT that should be included as a bearer token in all calls to restricted resources. Logout will revoke the token by storing the JWT ID. This storage is checked on each request for the ID of the given bearer token.
 
 ---
 
