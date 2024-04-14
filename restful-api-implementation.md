@@ -227,7 +227,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+Hibernate provides a L1 cache out of the box, which is enabled by default via [Spring's OSIV pattern](https://www.baeldung.com/spring-open-session-in-view). In practice this means that each queried entity within the same request is cached and reused. This applies to the Users API as a whole, and while this isn't a common use case, it's there nonetheless.
 
 ---
 
