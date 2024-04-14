@@ -60,9 +60,17 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-The game server management API offers functionalities for managing a Minecraft game server (Java Edition). The game server is distributed as a JAR executable by Mojang, the source of which is private. When you run the executable, it starts outputting server logs and listening for input on the parent terminal. The input may include in-game or lifecycle commands. You can for example kick players out, configure a game setting such as time of day, or stop the server completely. Most of these commands are also executable by the players in-game if they have been configured as an admin.
+The Game Server Management API provides functionalities for managing a Minecraft game server via role-based access control. 
 
-The goal of this API is to open these management functionalities for multiple players without having to either make them a full-fledged admin or worse - give them access to the web host itself. This is achieved by wrapping the game server executable with our own code and exposing its I/O streams via APIs that are secured with both authentication and authorization. These I/O streams will be accessible through a separate WebSocket API.
+The game server executable itself is distributed as a JAR file by Mojang. It normally lives on a web host and accepts game client connections from a specific port. Because the game server code is proprietary, all game configuration needs to be done via predefined commands. They allow you to assign users as "operators" who can execute any command, but what about giving users partial operator rights to execute a subset of commands?
+
+Luckily, running the executable begins a terminal session that outputs internal logs, as well as accepts input similar to what you would do in-game when sending commands. The main goal of this API is to wrap the executable into custom code and expose the terminal via our own API. This way we can intercept the commands and enable more granular control of what users can do. In addition we can expose parts of the web host for managing server files and executable lifecycle without logging into the host.
+
+The API consists of two separate services: the Users API and the Game API.
+
+The Users API is the main focus of this course because it's a fairly good fit for REST and hypermedia. It enables users to authenticate into the system with assigned authorities. Any user can authenticate and modify their own basic information, but other user management functionality is restricted to specific roles.
+
+Depending on the user's authorities, an authenticated user can call the various endpoints provided by the Game API to, for example, read game server logs, modify its configuration files or send various game commands. In the context of this course, the Game API is the auxiliary service.
 
 ---
 
@@ -91,9 +99,21 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-The API allows for CRUD operations on users and user permissions. Users can have 0..n permissions, that may grant access to the various user and permission APIs, as well as game server commands through WebSocket. Users also have some basic information such as last logged in time. A game server command history is kept as well to provide suggested commands based on how often they've been used.
+The API allows operations on users, roles and privileges. Each user represents an end user with unique credentials (username/password). In practice the username is used for identifying users in a human-friendly way, but internally, database-managed row IDs are used for this.
 
-* TODO add game server commands
+User credentials can be used to login and obtain a bearer token for stateless access across the system. For security reasons, each token may be revoked which stops the system from accepting them (e.g. logout). They also expire after a predefined amount of time has passed, requiring another login.
+
+The token by itself is not enough to authorise a user to do anything. It simply acts as a temporary proof of authentication to avoid having to input credentials constantly.
+
+To do things, a user needs "authorities". They can be either roles or privileges.
+
+Roles are simple named entities that grant associated users access to different parts of the system. These are predefined for each endpoint, but their associations to users can be modified. Each user can have 0..n roles at any time. An example would be the "ADMIN" role which grants access to any operation within the system, including modifying other users' roles.
+
+For more granular control, each role may also be associated with 0..n privileges. Similar to roles, privileges are simple named entities. Unlike roles, privileges have a "domain" which indicates an area of the system they apply in. For example, a "COMMAND" domain would mean that this privilege is applied only when a user is doing something with game commands. For example, we can define a privilege that allows users with the associated role to execute a specific game command, as long as their roles grant them access to an endpoint that accepts commands. 
+
+Roles can be thought of as groups of privileges, and are normally what defines the exact operations a user may access. In this system however, roles are the main way of authorisation, and privileges bring finer control only where it is needed.
+
+Both user-role and role-privilege associations are nothing but a tuple formed from their unique identifiers.
 
 ---
 
