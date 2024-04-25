@@ -64,7 +64,7 @@ The Game Server Management API provides functionalities for managing a Minecraft
 
 The game server executable itself is distributed as a JAR file by Mojang. It normally lives on a web host and accepts game client connections from a specific port. Because the game server code is proprietary, all game configuration needs to be done via predefined commands. They allow you to assign users as "operators" who can execute any command, but what about giving users partial operator rights to execute a subset of commands?
 
-Luckily, running the executable begins a terminal session that outputs internal logs, as well as accepts input similar to what you would do in-game when sending commands. The main goal of this API is to wrap the executable into custom code and expose the terminal via our own API. This way we can intercept the commands and enable more granular control of what users can do. In addition we can expose parts of the web host for managing server files and executable lifecycle without logging into the host.
+Luckily, running the executable starts a terminal session that outputs internal logs, as well as accepts input similar to what you would do in-game when sending commands. The main goal of this API is to wrap the executable into custom code and expose the terminal via our own API. This way we can intercept the commands and enable more granular control of what users can do. In addition we can expose parts of the web host for managing server files and executable lifecycle without logging into the host.
 
 The API consists of two separate services: the Users API and the Game API.
 
@@ -115,6 +115,8 @@ Roles can be thought of as groups of privileges, and are normally what defines t
 
 Both user-role and role-privilege associations are nothing but a tuple formed from their unique identifiers.
 
+<img width="507" alt="Screenshot 2024-04-25 at 20 08 40" src="https://github.com/jannetahkola/PWP/assets/19854947/849147ca-58b0-4b60-b7e9-a249da8530b5">
+
 ---
 
 ## API uses
@@ -133,7 +135,7 @@ Describe at least one client and one service that could use your Web API. You mu
 
 :pencil2: *Write your text here*
 
-
+A web or mobile client may provide an interface for managing users via the Users API. Another service that relies on authentication and/or authorisation may call the Users API service to check for a user's authorities before they are allowed to do something. Although the Users API here is meant to be used together with the Game API, it is generic enough that no specific use case is required.
 
 ## Related work
 <details>
