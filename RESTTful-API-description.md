@@ -133,8 +133,6 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
-
 A web or mobile client may provide an interface for managing users via the Users API. Another service that relies on authentication and/or authorisation may call the Users API service to check for a user's authorities before they are allowed to do something. Although the Users API here is meant to be used together with the Game API, it is generic enough that no specific use case is required.
 
 ## Related work
