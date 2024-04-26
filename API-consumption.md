@@ -60,7 +60,7 @@ You must provide a description of the application. You must clarify which are th
 
 ---
 
-Client that enables an end user to interact with the API via a web interface. The goal is to make it easy for any user to do user and game management with a modern and familiar UI. The management functionality is anything that the APIs (Users + Game/auxiliary) provide, restricted only by the user's authorities.
+Client that enables an end user to interact with the API via a web interface. The goal is to make it easy for any user to do user and game management with a modern and familiar UI. The management functionality is anything that the APIs (Users + Game/auxiliary) provide, restricted only by the user's authorities. I will consider both APIs in the client section because even though the Game API is auxiliary in this context, in reality it's a major part of the whole system and took probably longer to implement than the users API.
 
 ---
 
@@ -143,7 +143,11 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+![Screenshot 2024-04-26 at 20 23 54](https://github.com/jannetahkola/PWP/assets/19854947/0f354bae-7f89-4b63-a620-0d8d9f31a123)
+
+![Screenshot 2024-04-26 at 20 25 09](https://github.com/jannetahkola/PWP/assets/19854947/ebb2b088-9277-410e-b3ef-3bd5a2857600)
+
+![Screenshot 2024-04-26 at 21 01 21](https://github.com/jannetahkola/PWP/assets/19854947/d6c05d14-e0d9-4327-98ad-c6fdfd44d8f1)
 
 ---
 
@@ -163,7 +167,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+![Screenshot 2024-04-26 at 21 03 47](https://github.com/jannetahkola/PWP/assets/19854947/00a7c8c3-94c4-4ee3-9345-cdb7741e6a07)
 
 ## Client implementation
 
@@ -196,7 +200,19 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+Users API:
+
+![Screenshot 2024-04-26 at 20 30 59](https://github.com/jannetahkola/PWP/assets/19854947/df8dcd15-f38f-4283-a9d3-bea6bb2b9f1a)
+
+![Screenshot 2024-04-26 at 20 31 21](https://github.com/jannetahkola/PWP/assets/19854947/6a68b2f0-784e-4e97-80fb-f26928974742)
+
+![Screenshot 2024-04-26 at 20 38 59](https://github.com/jannetahkola/PWP/assets/19854947/14ac5dae-5bdf-4835-9757-70590fc4f6b0)
+
+![Screenshot 2024-04-26 at 20 38 05](https://github.com/jannetahkola/PWP/assets/19854947/a4ba3398-4fa1-48ea-acd6-724b57608fa4)
+
+Game API:
+
+![Screenshot 2024-04-26 at 21 04 57](https://github.com/jannetahkola/PWP/assets/19854947/25880868-f32e-4ab9-8a36-6d55033a3af1)
 
 ---
 
@@ -220,7 +236,9 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+As described before, the Game API provides endpoints for managing a Minecraft game executable. This includes downloading the executable onto the host, process lifecycle management (running/stopping the executable and listening for events), reading and writing its I/O for game logs and commands, and modifying its configuration and icon.
+
+To control user access to these functionalities, the Game API relies on the access token produced by the User API, as well as its roles/privileges endpoints. Because these can be updated at any point, we can't reliably include them in the access token. Instead, they need to fetched before a request with a valid access token is processed further.
 
 ---
 
@@ -240,7 +258,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+![Screenshot 2024-04-26 at 20 53 41](https://github.com/jannetahkola/PWP/assets/19854947/34a99eae-5559-4cd5-88de-bebcb56033d2)
 
 ---
 ## Auxiliary service implementation
@@ -281,7 +299,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+| Everything | Janne Tahkola | ~60h | 
 |||| 
 |||| 
 |||| 
