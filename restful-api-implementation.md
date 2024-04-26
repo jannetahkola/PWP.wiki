@@ -286,7 +286,7 @@ A successful username/password authentication generates a JWT that should be inc
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+| Everything | Janne Tahkola | ~30h | 
 |||| 
 |||| 
 |||| 
