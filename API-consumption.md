@@ -238,7 +238,11 @@ You must provide a description of the service. You must clarify which are the go
 
 As described before, the Game API provides endpoints for managing a Minecraft game executable. This includes downloading the executable onto the host, process lifecycle management (running/stopping the executable and listening for events), reading and writing its I/O for game logs and commands, and modifying its configuration and icon.
 
+Process I/O will be read and listened to via additional threads for performance. Their lifecycle must be tied to the main process thread. Proper synchronisation is needed to avoid creating duplicate processes and other unexpected behaviour. Starting/stopping the process takes time so we need to fail or queue all requests to that operation until the previously started operation is complete. There also must be a way to poll the status of this operation for better UX.
+
 To control user access to these functionalities, the Game API relies on the access token produced by the User API, as well as its roles/privileges endpoints. Because these can be updated at any point, we can't reliably include them in the access token. Instead, they need to fetched before a request with a valid access token is processed further.
+
+With OAuth2, it's often an accepted trade-off that an old access token may stay valid for a short period of time after it has been refreshed. Here we don't have an OAuth2 compliant system, and the access token lives much longer without refresh functionality. Thus, any data that may change should be stored in it.
 
 ---
 
@@ -258,7 +262,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-![Screenshot 2024-04-26 at 20 53 41](https://github.com/jannetahkola/PWP/assets/19854947/34a99eae-5559-4cd5-88de-bebcb56033d2)
+![Screenshot 2024-04-26 at 21 07 46](https://github.com/jannetahkola/PWP/assets/19854947/b143ea13-f392-4845-a9f7-eb370077b6fc)
 
 ---
 ## Auxiliary service implementation
