@@ -184,7 +184,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+[API documentation link (YAML)](https://github.com/jannetahkola/PWP/tree/main/palikka-api/conf/docs/users). Note that the documentation is not complete for the hypermedia elements. Spring HATEOAS classes (RepresentationModel, Link) do not have an easy way to modify the schemas so I'm relying on what they provide, which is a generic description of the classes.
 
 
 ---
@@ -192,7 +192,7 @@ For all resources you must cover:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+| Everything | Janne Tahkola | ~20h | 
 |||| 
 |||| 
 |||| 
