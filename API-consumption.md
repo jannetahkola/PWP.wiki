@@ -80,7 +80,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
-![Screenshot 2024-04-26 at 19 13 43](https://github.com/jannetahkola/PWP/assets/19854947/bf234c85-5199-4a11-bccd-a8203ca70d5a)
+![Screenshot 2024-04-26 at 19 15 42](https://github.com/jannetahkola/PWP/assets/19854947/6d5d2325-d11e-41fd-9853-0ee079fcffec)
 
 Use cases:
 
@@ -98,6 +98,10 @@ Use cases:
   - GET `/users-api/roles/{role_id}/privileges`
   - POST `/users-api/roles/{role_id}/privileges`
   - DELETE `/users-api/roles/{role_id}/privileges/{privilege_id}`
+- List roles
+  - GET `/users-api/roles`
+- List privileges
+  - GET `/users-api/privileges´
 ---
 
 
