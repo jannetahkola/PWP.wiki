@@ -57,7 +57,7 @@ For the Users API, I would still split it further into users and authentication 
 
 I would also make roles and privileges dynamic instead of having them hard-coded in the Java code. Currently, roles are not in a database and cannot be modified, while privileges are in a database but also cannot be modified. Only the associations between than are modifiable. If they were both loaded from the database, they could also be more easily shown in the API documentation. Now it requires some trial and error to figure out which API you have access to - which is also fine, as it's a completely internal API. I did originally add the required roles into the API docs by reflecting to the `@PreAuthorize` annotations, but because they use [SpEL](https://docs.spring.io/spring-security/reference/5.8/servlet/authorization/expression-based.html), it's not worth it to start parsing it as I will do the dynamic roles/permissions later.
 
-As for the client, I want to completely rewrite it. I got too tight on time and didn't have time to think about anything but making it work. There are no tests, hypermedia is not consumed so the client is tied to the current URI structure, and it's overall a mess.
+As for the client, I want to completely rewrite it. I got too tight on time and didn't have time to think about anything but making it work. There are no tests, hypermedia is not consumed much so the client is tied to the current URI structure, and it's overall a difficult to read.
 
 The UI design is fine so it's just about designing the code better.
 
