@@ -68,7 +68,7 @@ Luckily, running the executable starts a terminal session that outputs internal 
 
 The API consists of two separate services: the Users API and the Game API.
 
-The Users API is the main focus of this course because it's a fairly good fit for REST and hypermedia. It enables users to authenticate into the system with assigned authorities. Any user can authenticate and modify their own basic information, but other user management functionality is restricted to specific roles.
+The Users API is the main focus of this course because it's a better fit for REST and hypermedia. It enables users to authenticate into the system with assigned authorities. Any user can authenticate and modify their own basic information, but other user management functionality is restricted to specific roles.
 
 Depending on the user's authorities, an authenticated user can call the various endpoints provided by the Game API to, for example, read game server logs, modify its configuration files or send various game commands. In the context of this course, the Game API is the auxiliary service.
 
@@ -101,17 +101,17 @@ This section is important because it outlines the concepts that you will later i
 
 The API allows operations on users, roles and privileges. Each user represents an end user with unique credentials (username/password). In practice the username is used for identifying users in a human-friendly way, but internally, database-managed row IDs are used for this.
 
-User credentials can be used to login and obtain a bearer token for stateless access across the system. For security reasons, each token may be revoked which stops the system from accepting them (e.g. logout). They also expire after a predefined amount of time has passed, requiring another login.
+User credentials can be used to login and obtain a bearer access token for stateless access across the system. For security reasons, each token may be revoked which stops the system from accepting them (e.g. logout). They also expire after a predefined amount of time has passed, requiring another login.
 
 The token by itself is not enough to authorise a user to do anything. It simply acts as a temporary proof of authentication to avoid having to input credentials constantly.
 
-To do things, a user needs "authorities". They can be either roles or privileges.
+To do operations on users (or the game in the auxiliary API), a user needs "authorities". They can be either roles or privileges.
 
 Roles are simple named entities that grant associated users access to different parts of the system. These are predefined for each endpoint, but their associations to users can be modified. Each user can have 0..n roles at any time. An example would be the "ADMIN" role which grants access to any operation within the system, including modifying other users' roles.
 
 For more granular control, each role may also be associated with 0..n privileges. Similar to roles, privileges are simple named entities. Unlike roles, privileges have a "domain" which indicates an area of the system they apply in. For example, a "COMMAND" domain would mean that this privilege is applied only when a user is doing something with game commands. For example, we can define a privilege that allows users with the associated role to execute a specific game command, as long as their roles grant them access to an endpoint that accepts commands. 
 
-Roles can be thought of as groups of privileges, and are normally what defines the exact operations a user may access. In this system however, roles are the main way of authorisation, and privileges bring finer control only where it is needed.
+Roles can be thought of as groups of privileges, and are normally what defines the exact operations a user may access when implementing role-based access control (RBAC). In this system however, roles are the main way of authorisation, and privileges bring finer control only where it is needed.
 
 Both user-role and role-privilege associations are nothing but a tuple formed from their unique identifiers.
 
@@ -151,9 +151,11 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
+The [Auth2 Management API](https://auth0.com/docs/manage-users/user-accounts/manage-users-using-the-management-api#permissions) is a CRUD REST API allowing user, access and authority management. Users, roles and privileges can be searched, created, modified and deleted. Users can login using various methods such as username/password or OAuth2 authentication. The latter can be integrated with an IDP such as Google.
 
+It is not a pure REST API because it doesn't implement hypermedia. As far as I understand, it offers stateless operations as well via stateless session cookies (i.e. all session data is stored on a cookie on the client), but this is not their recommendation. Using it purely as an OAuth2 authorization server will also create at least a temporary session required for the OAuth2 flow. So I would say it's not a purely stateless API either.
 
-:pencil2: *Write your text here*
+The API is quite comprehensive so organisations may use it to authorise employees into their internal systems, e.g. healthcare systems.
 
 ---
 
