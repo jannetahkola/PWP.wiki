@@ -80,8 +80,24 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
-![Screenshot 2024-04-26 at 19 05 45](https://github.com/jannetahkola/PWP/assets/19854947/6eac6dda-1b41-4941-a4dd-49d1164c5a43)
+![Screenshot 2024-04-26 at 19 13 43](https://github.com/jannetahkola/PWP/assets/19854947/bf234c85-5199-4a11-bccd-a8203ca70d5a)
 
+Use cases:
+
+- Login (`/users-api/auth/login`)
+- Logout (`/users-api/auth/logout`)
+- List/add/modify users
+  - GET `/users-api/users`
+  - POST `/users-api/users`
+  - PUT `/users-api/users/{id}`
+- List/modify user-role associations
+  - GET `/users-api/users/{user_id}/roles`
+  - POST `/users-api/users/{user_id}/roles`
+  - DELETE `/users-api/users/{user_id}/roles/{role_id}`
+- List/modify role-privilege associations
+  - GET `/users-api/roles/{role_id}/privileges`
+  - POST `/users-api/roles/{role_id}/privileges`
+  - DELETE `/users-api/roles/{role_id}/privileges/{privilege_id}`
 ---
 
 
