@@ -80,8 +80,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
-
-:pencil2: *Draw your diagram here including a discussion of use cases*
+![Screenshot 2024-04-26 at 19 05 45](https://github.com/jannetahkola/PWP/assets/19854947/6eac6dda-1b41-4941-a4dd-49d1164c5a43)
 
 ---
 
