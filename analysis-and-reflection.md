@@ -119,6 +119,10 @@ All of this of course makes sense when you realise that the whole point of it is
 
 As usual, a REST API may be designed in more than one way and choosing between these is not always easy. Originally I had a more complex PATCH endpoint for modifying the user-role and role-privilege associations, but Ivan suggested than it's better to split it into POST and DELETE. I thought about it and decided that it's more RESTful and went with it. This was a good decision as it made it at least a bit easier to communicate the API with HAL, due to the spec restrictions mentioned above. The downside of the current implementation is that each modifying operation must be applied to a single association at a time, but this could also be addressed in a few ways.
 
+Another somewhat challenging thing was the Docker setup. I wanted to have SonarQube for code quality analysis for the Java code, and had some issues with Docker networking. During the build phase, you are not connected to Docker networks, so I had to upload the Sonar reports to SonarQube (another Docker container) through the host. 
+
+Testcontainers is also Docker-based, which might lead you to think about Docker in Docker during the build phase when the tests are ran. However, you can utilize the host's Docker API so that the integration tests can run using that, which is a much lighter setup. This setup is available in the Dockerfiles and Makefile of the `palikka-api` module.
+
 One of the easier parts of the project was the main business logic in the Users API which, combined with Hibernate-generated SQL queries, was overall pretty quick to implement.
 
 ---
