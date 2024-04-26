@@ -155,7 +155,7 @@ palikka_privilege
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+| Everything | Janne Tahkola | ~4 hours | 
 |||| 
 |||| 
 |||| 
