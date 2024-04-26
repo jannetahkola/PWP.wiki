@@ -59,7 +59,8 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+
+Client that enables an end user to interact with the API via a web interface. The goal is to make it easy for any user to do user and game management with a modern and familiar UI. The management functionality is anything that the APIs (Users + Game/auxiliary) provide, restricted only by the user's authorities.
 
 ---
 
