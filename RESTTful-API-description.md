@@ -151,9 +151,9 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-The [Auth2 Management API](https://auth0.com/docs/manage-users/user-accounts/manage-users-using-the-management-api#permissions) is a CRUD REST API allowing user, access and authority management. Users, roles and privileges can be searched, created, modified and deleted. Users can login using various methods such as username/password or OAuth2 authentication. The latter can be integrated with an IDP such as Google.
+The [Auth0 Management API](https://auth0.com/docs/manage-users/user-accounts/manage-users-using-the-management-api#permissions) is a CRUD REST API allowing user, access and authority management. Users, roles and privileges can be searched, created, modified and deleted. Users can login using various methods such as username/password or OAuth2 authentication. The latter can be integrated with an IDP such as Google.
 
-It is not a pure REST API because it doesn't implement hypermedia. As far as I understand, it offers stateless operations as well via stateless session cookies (i.e. all session data is stored on a cookie on the client), but this is not their recommendation. Using it purely as an OAuth2 authorization server will also create at least a temporary session required for the OAuth2 flow. So I would say it's not a purely stateless API either.
+It is not a pure REST API because it doesn't implement hypermedia. As far as I understand, it offers stateless operations as well via [stateless session cookies](https://auth0.com/docs/manage-users/cookies#stateless-cookies) (i.e. all session data is stored on a cookie on the client), but this is not their recommendation. Using it purely as an OAuth2 authorization server will also create at least a temporary session required for the OAuth2 flow. So I would say it's not a purely stateless API either.
 
 The API is quite comprehensive so organisations may use it to authorise employees into their internal systems, e.g. healthcare systems.
 
