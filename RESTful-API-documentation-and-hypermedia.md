@@ -61,7 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-![Screenshot 2024-04-26 at 16 55 15](https://github.com/jannetahkola/PWP/assets/19854947/7e2686b7-ba22-48f7-9d84-abe81f319b69)
+![Screenshot 2024-04-26 at 17 15 26](https://github.com/jannetahkola/PWP/assets/19854947/961d4ddf-aa70-4a5d-9d91-ccbb9db9ce7f)
 
 ---
 ## Hypermedia implementation 
@@ -138,8 +138,15 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+HAL and HAL-FORMS are used simply for the course points, and because they are the primary option in Spring HATEOAS.
 
+Connectedness mainly relies on the client to store links to previous resources. You can reach any resource from the entry point, but backwards traversal is not fully there. All resources return links to child or otherwise associated resources, that traverse the system inwards. Most collections are connected both ways.
+
+Custom link relations:
+- login, logout, users, roles, privileges, current_user
+  - There are multiple ways to go from the entry point, all internal resources that can't be simply described with IANA
+- user_roles, role_privileges
+  - These are not necessarily the only associations for these resource in the future so something like "related" or "next" does not work
 
 ---
 
