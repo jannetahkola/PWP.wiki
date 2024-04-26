@@ -80,9 +80,9 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
-![Screenshot 2024-04-26 at 19 15 42](https://github.com/jannetahkola/PWP/assets/19854947/6d5d2325-d11e-41fd-9853-0ee079fcffec)
+![Screenshot 2024-04-26 at 19 55 05](https://github.com/jannetahkola/PWP/assets/19854947/f932ec79-12c4-491f-8f48-06fea6a35d39)
 
-Use cases:
+Use cases (Users API):
 
 - Login (`/users-api/auth/login`)
 - Logout (`/users-api/auth/logout`)
@@ -101,7 +101,29 @@ Use cases:
 - List roles
   - GET `/users-api/roles`
 - List privileges
-  - GET `/users-api/privileges´
+  - GET `/users-api/privileges`
+
+Use cases (Game API):
+
+- Connect to Game WebSocket API (STOMP)
+  - GET or whatever it does internally to `/game-api/ws` using the ws protocol - SockJS/HTTP is disabled
+- Read game process status
+  - GET `/game-api/game/status`
+- Start/stop game process
+  - GET `/game-api/game/process`
+  - POST `/game-api/game/process`
+- Modify server icon
+  - PUT `/game-api/game/files/icon`
+  - Read and served by the game process itself via its proprietary API, so no GET 
+- Read/modify server config
+  - GET `/game-api/game/files/config`
+  - PUT `/game-api/game/files/config`
+- Download game executable
+  - POST `/game-api/game/files/executable/download`
+- Read game executable download status
+  - GET `/game-api/game/files/executable/download`
+- Read game executable metadata
+  - GET `/game-api/game/files/executable/meta`
 ---
 
 
