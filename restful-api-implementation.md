@@ -322,7 +322,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 Hibernate provides a L1 cache out of the box, which is enabled by default via [Spring's OSIV pattern](https://www.baeldung.com/spring-open-session-in-view). In practice this means that each queried entity within the same request is cached and reused. This applies to the Users API as a whole, and while this isn't a common use case, it's there nonetheless.
 
-Because the Users API is called quite a lot by the auxiliary service, a more comprehensive cache such as Hibernate's L2 cache would be ideal. This has not been implemented yet.
+Because the Users API is called quite a lot by the auxiliary service, a more comprehensive cache such as Hibernate's L2 cache would be ideal. This has not been implemented yet. The problem is that for the first time ever, I chose to let Hibernate manage everything instead of writing the database schema manually. This means that associations are not handled on the DBMS level, which leads to some complications that I need to solve for the L2 cache to work properly.
 
 ---
 
