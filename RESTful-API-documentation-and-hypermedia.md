@@ -61,7 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+![Screenshot 2024-04-26 at 16 55 15](https://github.com/jannetahkola/PWP/assets/19854947/7e2686b7-ba22-48f7-9d84-abe81f319b69)
 
 ---
 ## Hypermedia implementation 
