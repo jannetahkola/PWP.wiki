@@ -163,7 +163,7 @@ The API is quite comprehensive so organisations may use it to authorise employee
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+| Everything | Janne Tahkola | ~2 hours | 
 |||| 
 |||| 
 |||| 
