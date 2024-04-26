@@ -141,9 +141,8 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
-Main errors were unexpected changes in response format (letter case, null fields inclusion) or content type (plain json, Hal, Hal-forms), especially when it comes to errors.
+Main errors solved with testing were unexpected changes in response format (letter case, null fields inclusion) or content type (plain json, Hal, Hal-forms). Also correct error responses.
 
 ---
 
